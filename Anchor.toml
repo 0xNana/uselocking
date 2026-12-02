@@ -1,0 +1,6 @@
+[programs.devnet]
+uselockin = "5VLQMwduBqyRd83y12Fi3KZB27r6wAwZGFoCFXncmmDt"
+
+[provider]
+cluster = "devnet"
+wallet = "~/.config/solana/id.json"
