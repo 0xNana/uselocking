@@ -75,10 +75,6 @@ The integration test opens and trades a round, rejects direct creator resolution
 | [`api.mjs`](api.mjs) and [`api/lockin.mjs`](api/lockin.mjs) | Pyth proof endpoint, Predict devnet faucet, and Vercel API handler. |
 | [`tests`](tests) | API and local Solana integration tests. |
 
-## Deploy
+## License
 
-The hosted build uses [`vercel.json`](vercel.json) to serve the landing page at `/`, the app at `/app/`, and the API under `/api/`. Add `PYTH_API_KEY` as a sensitive server-side production variable. The [production health endpoint](https://uselockin-seven.vercel.app/api/health) reports the Solana cluster and the oracle’s last response when available.
-
-To host the Node build directly, run `npm ci`, `npm run build`, and `npm start`. This entry point serves the app under `/uselockin/` and reads `PORT` and `HOST` from the environment.
-
-A separate on-chain deployment needs its own funded signer and matching program IDs in `declare_id!`, `Anchor.toml`, and `VITE_PROGRAM_ID`. The mainnet build uses `cargo build-sbf -- --locked --features mainnet`, `VITE_SOLANA_NETWORK=mainnet`, and a browser-compatible mainnet RPC with `getProgramAccounts`. It pins Circle’s Solana USDC mint and disables the devnet faucet and wrong-timestamp demo. Opening a round requires 50 USDC plus SOL for account rent and transaction fees.
+Released under the [MIT License](LICENSE).
