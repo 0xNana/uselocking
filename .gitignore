@@ -1,7 +1,12 @@
 /target/
 /node_modules/
 /dist/
+/internal/Lockin-Hackathon-Demo.mp4
+/internal/social/
+/.vercel/
 .env
 .env.*
 !.env.example
 *-keypair.json
+
+.*.swp

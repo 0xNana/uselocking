@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build -- --base /",
+  "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/uselockin", "destination": "/", "permanent": false },
+    { "source": "/uselockin/", "destination": "/", "permanent": false },
+    { "source": "/uselockin/app/", "destination": "/app/", "permanent": false },
+    { "source": "/uselockin/:path*", "destination": "/:path*", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/app", "destination": "/app/index.html" },
+    { "source": "/api/:route*", "destination": "/api/lockin?route=:route*" }
+  ]
+}

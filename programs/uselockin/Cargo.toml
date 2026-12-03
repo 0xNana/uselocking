@@ -8,6 +8,7 @@ crate-type = ["cdylib", "lib"]
 
 [features]
 default = []
+mainnet = []
 cpi = ["no-entrypoint"]
 no-entrypoint = []
 no-idl = []
@@ -19,8 +20,8 @@ idl-build = ["anchor-lang/idl-build"]
 
 [dependencies]
 anchor-lang = "=0.32.1"
-pyth-solana-receiver-sdk = { version = "=1.2.0", features = ["pro-compatible"] }
-solana-system-interface = { version = "1", features = ["bincode"] }
+solana-instructions-sysvar = "=2.2.2"
+solana-sha256-hasher = { version = "=2.3.0", features = ["sha2"] }
 
 [lints.rust]
 unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }

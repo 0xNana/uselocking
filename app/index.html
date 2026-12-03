@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#15121e" />
+    <link rel="icon" type="image/png" href="%BASE_URL%favicon.png" />
+    <meta
+      name="description"
+      content="Trade five-minute SOL/USD rounds on Solana. Every outcome is settled with a signed Pyth price."
+    />
+    <title>Lockin — SOL/USD markets</title>
+  </head>
+  <body>
+    <div class="ambient-backdrop" aria-hidden="true"></div>
+    <a href="#main-content" class="skip-link">Skip to markets</a>
+    <header class="masthead">
+      <div class="wrap top">
+        <a class="brand" href="%BASE_URL%" aria-label="Lockin home">
+          <span class="brand-icon" aria-hidden="true"
+            ><i></i><i></i><i></i
+          ></span>
+          lockin<span class="brand-period">.</span>
+        </a>
+        <div class="connection">
+          <span class="network"
+            ><i></i><span class="network-prefix">Solana </span
+            ><span id="network-name">Devnet</span></span
+          >
+          <select
+            id="wallet-choice"
+            aria-label="Wallet provider"
+            hidden
+          ></select>
+          <button id="wallet" class="dark-button">
+            Connect wallet <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <nav class="rail-nav" aria-label="App navigation">
+          <div class="rail-primary">
+            <a
+              id="play-nav"
+              href="#main-content"
+              data-nav="play"
+              aria-current="location"
+              ><span class="rail-icon" aria-hidden="true">↗</span>Play</a
+            >
+            <a href="#rounds" data-nav="rounds"
+              ><span class="rail-icon" aria-hidden="true">◷</span>History</a
+            >
+            <a href="#portfolio" data-nav="portfolio"
+              ><span class="rail-icon" aria-hidden="true">▤</span>My
+              predictions</a
+            >
+          </div>
+          <details class="rail-tools" id="rail-tools" open>
+            <summary>
+              <span class="rail-desktop-label">Tools</span
+              ><span class="rail-mobile-label">More</span>
+            </summary>
+            <div class="rail-secondary">
+              <a href="#settlement" data-nav="settlement"
+                ><span class="rail-icon" aria-hidden="true">◈</span
+                >Settlement</a
+              >
+              <a href="#activity-view" data-nav="activity-view"
+                ><span class="rail-icon" aria-hidden="true">⌁</span
+                >Activity<span
+                  id="activity-alert"
+                  hidden
+                  aria-hidden="true"
+                ></span
+              ></a>
+              <a href="#setup" data-nav="setup"
+                ><span class="rail-icon" aria-hidden="true">⚙</span>Round
+                setup</a
+              >
+            </div>
+          </details>
+        </nav>
+      </aside>
+      <main id="main-content" tabindex="-1">
+        <div class="play-view" data-view-panel="play">
+          <div class="intro">
+            <div>
+              <p class="eyebrow">
+                <span class="intro-dot"></span> SOL/USD PREDICTION MARKET
+              </p>
+              <h1>Make a prediction</h1>
+              <p class="intro-copy">Pick a side in a five-minute SOL round.</p>
+            </div>
+          </div>
+
+          <div
+            class="grid workbench"
+            aria-label="Selected market and trade ticket"
+          >
+            <section class="panel market" aria-labelledby="question">
+              <div class="market-top">
+                <div class="asset">
+                  <span class="sol" aria-hidden="true"
+                    ><i></i><i></i><i></i
+                  ></span>
+                  <div>
+                    <strong>Solana</strong><span>SOL / USD <b>·</b> 5 MIN</span>
+                  </div>
+                </div>
+                <span id="phase" class="tag" role="status"
+                  >CHECKING DEVNET</span
+                >
+              </div>
+              <div class="market-body">
+                <h2 id="question" tabindex="-1">
+                  Will SOL finish above its opening price?
+                </h2>
+                <div class="board" id="market-prices">
+                  <div>
+                    <span class="label">Opening price</span
+                    ><strong id="opening">—</strong
+                    ><small id="opening-time" hidden></small>
+                  </div>
+                  <div id="closing-board" hidden>
+                    <span class="label">Settlement price</span
+                    ><strong id="closing">—</strong
+                    ><small id="price-change"></small>
+                  </div>
+                  <div id="timer-board">
+                    <span class="label" id="countdown-label">Time left</span
+                    ><strong id="countdown">—</strong
+                    ><small id="timer-note">Until trading closes</small>
+                  </div>
+                </div>
+                <figure
+                  class="checkpoint-chart"
+                  id="checkpoint-chart"
+                  aria-label="Signed opening and settlement price checkpoints"
+                  hidden
+                >
+                  <canvas id="price-chart" aria-hidden="true"></canvas>
+                  <figcaption>
+                    <span>Opening</span><span>Settlement</span>
+                  </figcaption>
+                </figure>
+                <div id="live-timeline">
+                  <div class="timeline" aria-hidden="true">
+                    <div id="progress"></div>
+                  </div>
+                  <div class="ticks">
+                    <span id="started">Market opens</span
+                    ><span id="expiry">Settlement</span>
+                  </div>
+                </div>
+                <div id="market-empty" hidden>
+                  <p id="market-empty-message"></p>
+                </div>
+              </div>
+              <div class="market-footer" id="market-links" hidden>
+                <div class="market-references">
+                  <a id="market-explorer" target="_blank" rel="noreferrer"
+                    >Market <span aria-hidden="true">↗</span></a
+                  >
+                  <a id="rule-explorer" target="_blank" rel="noreferrer"
+                    >Settlement rule <span aria-hidden="true">↗</span></a
+                  >
+                </div>
+                <button id="share-market" class="text-button" type="button">
+                  Copy round link <span aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </section>
+
+            <section class="panel trade" aria-labelledby="trade-heading">
+              <div class="panel-head">
+                <h2 id="trade-heading" tabindex="-1">Pick a side</h2>
+                <span class="engine">Predict AMM</span>
+              </div>
+              <div class="trade-body">
+                <div id="trade-fields">
+                  <div class="sides" aria-label="Trade outcome" role="group">
+                    <button id="yes" aria-pressed="false">
+                      <strong><span aria-hidden="true">↗</span> Yes</strong
+                      ><small id="yes-price">Above opening</small>
+                    </button>
+                    <button id="no" aria-pressed="false">
+                      <strong><span aria-hidden="true">↘</span> No</strong
+                      ><small id="no-price">At or below</small>
+                    </button>
+                  </div>
+                  <div class="amount-label">
+                    <label class="label" for="amount">How much?</label>
+                    <span id="trade-balance" hidden></span>
+                  </div>
+                  <div class="amount">
+                    <input
+                      id="amount"
+                      type="text"
+                      inputmode="decimal"
+                      value="1"
+                      autocomplete="off"
+                      aria-describedby="amount-error"
+                    /><span id="collateral-name">mUSDC</span>
+                  </div>
+                  <p id="amount-error" class="amount-error" hidden></p>
+                  <div class="presets" aria-label="Quick amounts" role="group">
+                    <button type="button" data-amount="1">1</button>
+                    <button type="button" data-amount="5">5</button>
+                    <button type="button" data-amount="10">10</button>
+                    <button type="button" data-amount="max" hidden>Max</button>
+                  </div>
+                  <div class="quote">
+                    <span>Estimated shares</span
+                    ><strong id="quote-output">—</strong>
+                  </div>
+                </div>
+                <div id="ticket-state" class="ticket-state" hidden>
+                  <span id="ticket-mark" class="ticket-mark" aria-hidden="true"
+                    >✓</span
+                  >
+                  <p class="label" id="ticket-label">Round resolved</p>
+                  <strong id="ticket-title">YES wins</strong>
+                  <p id="ticket-copy"></p>
+                </div>
+                <div class="ticket-actions">
+                  <button id="next-round" class="primary full" hidden>
+                    <span id="next-round-label">Play again</span
+                    ><span aria-hidden="true">↗</span>
+                  </button>
+                  <button id="ticket-start" class="primary full" hidden>
+                    <span id="ticket-start-label">Start a round</span
+                    ><span aria-hidden="true">↗</span>
+                  </button>
+                  <button id="ticket-funds" class="primary full" hidden>
+                    <span>Get test funds</span
+                    ><span aria-hidden="true">↗</span>
+                  </button>
+                  <button id="trade" class="primary full" disabled>
+                    <span id="trade-label">Pick YES or NO</span
+                    ><span aria-hidden="true">↗</span>
+                  </button>
+                  <button id="claim" class="outline full" hidden disabled>
+                    <span>Claim payout</span><span aria-hidden="true">↗</span>
+                  </button>
+                  <button id="add-prediction" class="outline full" hidden>
+                    Make another prediction in this round
+                  </button>
+                  <a
+                    id="ticket-proof"
+                    class="outline full"
+                    href="#settlement"
+                    hidden
+                    >View settlement <span aria-hidden="true">↓</span></a
+                  >
+                </div>
+                <details class="trade-options" id="trade-options" hidden>
+                  <summary>Trade settings</summary>
+                  <div class="quote">
+                    <span>Minimum shares</span><span id="quote-minimum">—</span>
+                    <label for="slippage">Max slippage</label>
+                    <select id="slippage">
+                      <option value="100">1%</option>
+                      <option value="200" selected>2%</option>
+                      <option value="500">5%</option>
+                    </select>
+                  </div>
+                </details>
+                <p id="wallet-hint" class="position" hidden>
+                  Connect your wallet in the header to continue.
+                </p>
+                <p
+                  id="play-progress"
+                  class="play-progress"
+                  role="status"
+                  hidden
+                ></p>
+                <p id="play-error" class="amount-error" role="alert" hidden></p>
+                <a
+                  id="play-error-details"
+                  class="text-button"
+                  href="#activity-view"
+                  hidden
+                  >View transaction details
+                  <span aria-hidden="true">↗</span></a
+                >
+                <p id="position" class="position">
+                  Winning shares redeem for 1 mUSDC each.
+                </p>
+              </div>
+            </section>
+          </div>
+        </div>
+        <section
+          class="panel proof"
+          id="settlement"
+          data-view-panel="settlement"
+          hidden
+          aria-labelledby="proof-heading"
+        >
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow section-kicker">
+                <span class="intro-dot"></span> ON-CHAIN SETTLEMENT
+              </p>
+              <h2 id="proof-heading">Oracle proof</h2>
+            </div>
+            <span class="engine"
+              ><span class="pyth-mark" aria-hidden="true">◈</span> Pyth
+              Network</span
+            >
+          </div>
+          <div class="proof-body">
+            <div class="proof-message">
+              <span id="proof-mark" class="lock" aria-hidden="true">◎</span>
+              <div>
+                <strong id="proof-state">Settlement rule</strong>
+                <p id="proof-description">
+                  The signed SOL/USD price at the exact expiry second decides
+                  the outcome. Anyone can submit it.
+                </p>
+              </div>
+            </div>
+            <div id="proof-buttons" class="proof-buttons" hidden>
+              <button id="settle" class="primary" disabled>
+                Submit matching proof <span aria-hidden="true">↗</span>
+              </button>
+              <button id="wrong" class="outline" disabled>
+                Try wrong timestamp
+              </button>
+            </div>
+            <div id="proof-receipt" class="proof-receipt" hidden>
+              <span class="label">Proof hash</span><code id="proof-hash"></code
+              ><button id="copy-proof" class="text-button" type="button">
+                Copy
+              </button>
+            </div>
+            <details id="pasted-proof" class="proof-options" hidden>
+              <summary>Paste a signed Pyth Pro proof</summary>
+              <form id="proof-form">
+                <label class="label" for="proof-value"
+                  >Signed proof (base64)</label
+                >
+                <div class="load-fields">
+                  <input
+                    id="proof-value"
+                    placeholder="Paste the base64 Solana proof"
+                    required
+                  /><button id="verify-pasted" class="outline">Verify</button>
+                </div>
+              </form>
+            </details>
+          </div>
+        </section>
+        <section
+          class="panel activity"
+          id="activity-view"
+          data-view-panel="activity-view"
+          hidden
+          aria-labelledby="activity-heading"
+        >
+          <div class="panel-head">
+            <h2 id="activity-heading">Activity</h2>
+            <span class="activity-icon" aria-hidden="true">⌁</span>
+          </div>
+          <div class="activity-body">
+            <p id="status" role="status">
+              Checking Solana devnet for a market…
+            </p>
+            <details id="transaction-details" class="proof-options" hidden>
+              <summary>Transaction details</summary>
+              <pre id="transaction-logs"></pre>
+              <button type="button" id="copy-transaction-logs" class="outline">
+                Copy details
+              </button>
+            </details>
+            <ul id="activity"></ul>
+          </div>
+        </section>
+        <section
+          class="panel"
+          id="rounds"
+          data-view-panel="rounds"
+          hidden
+          aria-labelledby="rounds-heading"
+        >
+          <div class="panel-head">
+            <h2 id="rounds-heading">Market rounds</h2>
+            <select id="round-filter" aria-label="Filter market rounds">
+              <option value="all">All rounds</option>
+              <option value="open">Open</option>
+              <option value="pending">Awaiting proof</option>
+              <option value="settled">Settled</option>
+            </select>
+          </div>
+          <div class="overview-body">
+            <p id="round-list-status" class="small" role="status">
+              Checking devnet…
+            </p>
+            <ul id="round-list" class="overview-list"></ul>
+            <button id="more-rounds" class="outline" hidden>Show more</button>
+          </div>
+        </section>
+        <section
+          class="panel"
+          id="portfolio"
+          data-view-panel="portfolio"
+          hidden
+          aria-labelledby="portfolio-heading"
+        >
+          <div class="panel-head">
+            <h2 id="portfolio-heading">My predictions</h2>
+            <button id="fund-wallet" class="outline" hidden>
+              Get test funds
+            </button>
+          </div>
+          <div class="overview-body">
+            <p id="wallet-balance" class="small" hidden></p>
+            <p id="portfolio-status" class="small" role="status">
+              Connect a wallet to see your positions.
+            </p>
+            <ul id="portfolio-list" class="overview-list"></ul>
+            <button id="more-positions" class="outline" hidden>
+              Show more positions
+            </button>
+          </div>
+        </section>
+        <section
+          class="panel setup"
+          id="setup"
+          data-view-panel="setup"
+          hidden
+          aria-labelledby="setup-heading"
+        >
+          <div class="panel-head">
+            <div>
+              <h2 id="setup-heading">Manage devnet rounds</h2>
+              <p>
+                Load a market address or create a new five-minute SOL/USD round.
+              </p>
+            </div>
+            <a
+              id="test-funds-link"
+              href="https://pm-amm-devnet.vercel.app/"
+              target="_blank"
+              rel="noreferrer"
+              >Test funds ↗</a
+            >
+          </div>
+          <div class="setup-body">
+            <form id="load-form">
+              <label class="label" for="address">Predict market address</label>
+              <div class="load-fields">
+                <input
+                  id="address"
+                  placeholder="Paste a market address"
+                  required
+                /><button class="outline" id="load">Load</button>
+              </div>
+            </form>
+            <div class="create-controls">
+              <div class="create-actions">
+                <button
+                  class="primary"
+                  id="create"
+                  aria-describedby="create-status"
+                >
+                  <span id="create-label">Open a round · 50 mUSDC</span>
+                  <span aria-hidden="true">↗</span>
+                </button>
+                <button class="outline" id="create-funds" hidden>
+                  Get test funds
+                </button>
+              </div>
+              <p id="create-status" class="small" role="status">
+                Opening liquidity is 50 mUSDC. You also need devnet SOL for
+                account costs and fees.
+              </p>
+              <p id="create-error" class="amount-error" role="alert" hidden></p>
+              <details class="proof-options">
+                <summary>Paste a signed opening proof</summary>
+                <label class="label" for="opening-proof"
+                  >Signed proof (base64)</label
+                >
+                <div class="load-fields">
+                  <input
+                    id="opening-proof"
+                    placeholder="Paste the base64 Solana proof"
+                  />
+                </div>
+              </details>
+            </div>
+          </div>
+        </section>
+        <footer>
+          <a href="#main-content" class="footer-brand">lockin.</a>
+          <span id="network-note">Solana devnet · Test funds only</span>
+          <div>
+            <label class="motion-preference">
+              <input id="background-motion" type="checkbox" checked />
+              Background motion
+            </label>
+            <a
+              href="https://predict-pm-amm.dev/"
+              target="_blank"
+              rel="noreferrer"
+              >Predict ↗</a
+            ><a
+              href="https://docs.pyth.network/pro/use-prices-on-blockchain/solana"
+              target="_blank"
+              rel="noreferrer"
+              >Pyth ↗</a
+            >
+          </div>
+        </footer>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" hidden></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

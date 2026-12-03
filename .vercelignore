@@ -1,0 +1,7 @@
+.env*
+.agents/
+.aws/
+.codex/
+**/*-keypair.json
+internal/
+target/

@@ -1,5 +1,5 @@
 [programs.devnet]
-uselockin = "5VLQMwduBqyRd83y12Fi3KZB27r6wAwZGFoCFXncmmDt"
+uselockin = "8FtnFHfXuo3wtiwXDuXuxxK2Bs3P5wFJktNVKWPEVgTm"
 
 [provider]
 cluster = "devnet"

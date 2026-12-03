@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#100f19" />
+    <link rel="icon" type="image/png" href="%BASE_URL%favicon.png" />
+    <meta
+      name="description"
+      content="Trade five-minute SOL/USD prediction markets. Lockin settles each round on Solana using a signed Pyth price."
+    />
+    <meta property="og:title" content="Lockin — The price settles it." />
+    <meta
+      property="og:description"
+      content="Five-minute SOL markets with rules locked on-chain and outcomes anyone can verify."
+    />
+    <title>Lockin — The price settles it.</title>
+    <script type="module" src="/src/landing.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="wordmark" href="./" aria-label="Lockin home">
+          <span class="brand-symbol" aria-hidden="true"
+            ><i></i><i></i><i></i></span
+          >lockin<span class="period">.</span>
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="#how">How it works</a>
+          <a href="#proof">Settlement</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <a class="button button-nav" href="./app/"
+          >Open app <span aria-hidden="true">↗</span></a
+        >
+      </div>
+    </header>
+
+    <main id="content">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-light" aria-hidden="true"></div>
+        <div class="shell hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow">
+              <span class="status-dot"></span> Live on Solana devnet
+            </p>
+            <h1 id="hero-title">
+              Call the move.<br /><em>The price settles it.</em>
+            </h1>
+            <p class="hero-description">
+              Trade five-minute SOL prediction markets. The rules are locked
+              on-chain before the first trade, and a signed Pyth price decides
+              the payout.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="./app/"
+                >Launch Lockin <span aria-hidden="true">↗</span></a
+              >
+              <a class="button button-secondary" href="#how"
+                >How it works <span aria-hidden="true">↓</span></a
+              >
+            </div>
+            <p class="hero-note">
+              Try the full trading flow with devnet test funds.
+            </p>
+          </div>
+          <div class="hero-preview">
+            <div class="preview-window">
+              <div class="preview-bar">
+                <span><span class="preview-pip"></span> Lockin markets</span>
+                <span class="preview-chain">SOLANA DEVNET</span>
+              </div>
+              <div class="preview-body">
+                <div class="preview-pair">
+                  <div class="asset-icon" aria-hidden="true">
+                    <i></i><i></i><i></i>
+                  </div>
+                  <div>
+                    <strong>SOL / USD</strong><small>Five-minute round</small>
+                  </div>
+                  <span class="outcome">✓ YES WON</span>
+                </div>
+                <p class="market-question">
+                  Will SOL finish above its opening price?
+                </p>
+                <figure
+                  class="price-chart"
+                  aria-label="Opening price $70.4610 and settlement price $70.5583. Two signed price points."
+                >
+                  <div class="chart-dots" aria-hidden="true">
+                    <i></i><i></i>
+                  </div>
+                  <div class="chart-point start">
+                    <span>Opening</span><strong>$70.4610</strong>
+                  </div>
+                  <div class="chart-point end">
+                    <span>Settlement</span><strong>$70.5583</strong>
+                  </div>
+                </figure>
+                <div class="preview-proof">
+                  <span class="verified-icon" aria-hidden="true">✓</span>
+                  <div>
+                    <strong>Verified by Pyth</strong
+                    ><small>Signed price matched the locked expiry.</small>
+                  </div>
+                  <a
+                    href="./app/?market=7pM1ZtoUhGjq2evoBRuP9aD51faHBnV67BMykcUqp66U"
+                    aria-label="Open this settled round in Lockin"
+                    >↗</a
+                  >
+                </div>
+              </div>
+            </div>
+            <a class="preview-caption" href="#proof"
+              >Explore the real devnet result
+              <span aria-hidden="true">↓</span></a
+            >
+          </div>
+        </div>
+        <div class="shell stack" aria-label="Powered by">
+          <span>Built on</span>
+          <a href="https://solana.com/" rel="noreferrer" target="_blank"
+            ><span class="stack-sol" aria-hidden="true">≋</span> Solana</a
+          >
+          <a href="https://predict-pm-amm.dev/" rel="noreferrer" target="_blank"
+            ><span class="stack-predict" aria-hidden="true">◒</span> Predict</a
+          >
+          <a
+            href="https://docs.pyth.network/pro/use-prices-on-blockchain/solana"
+            rel="noreferrer"
+            target="_blank"
+            ><span class="stack-pyth" aria-hidden="true">◈</span> Pyth
+            Network</a
+          >
+        </div>
+      </section>
+
+      <section class="shell section" id="how" aria-labelledby="how-title">
+        <div class="section-heading">
+          <p class="eyebrow"><span class="status-dot"></span> How it works</p>
+          <h2 id="how-title">One round. Three steps.</h2>
+          <p>
+            From the opening price to payout, every round follows the same rule.
+          </p>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="step-icon" aria-hidden="true">↕</span>
+            <h3>Pick a side</h3>
+            <p>
+              Choose YES if you think SOL will finish above its opening price,
+              or NO if you think it will finish at or below. Preview your trade
+              before signing.
+            </p>
+          </li>
+          <li>
+            <span class="step-icon" aria-hidden="true">◷</span>
+            <h3>Let the round close</h3>
+            <p>
+              At expiry, anyone can submit the signed SOL/USD price for the
+              exact second locked into the round.
+            </p>
+          </li>
+          <li>
+            <span class="step-icon" aria-hidden="true">✓</span>
+            <h3>Claim your payout</h3>
+            <p>
+              Once the program verifies the proof and resolves the market, each
+              winning share redeems for 1 mUSDC on devnet.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="proof-section" id="proof" aria-labelledby="proof-title">
+        <div class="shell proof-inner">
+          <div class="proof-copy">
+            <p class="eyebrow">
+              <span class="status-dot"></span> On-chain settlement
+            </p>
+            <h2 id="proof-title">Follow the proof.</h2>
+            <p>
+              The market commits to the feed, opening price, and expiry on
+              Solana. Lockin checks the signed Pyth update against those terms
+              before settling.
+            </p>
+            <p>
+              If the matching proof hasn’t arrived, the round stays pending.
+            </p>
+            <a
+              class="button button-secondary"
+              href="./app/?market=7pM1ZtoUhGjq2evoBRuP9aD51faHBnV67BMykcUqp66U"
+              >View the settled round <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <article class="receipt" aria-label="Verified devnet settlement">
+            <div class="receipt-head">
+              <div>
+                <span class="eyebrow">Devnet settlement</span>
+                <h3>SOL / USD</h3>
+              </div>
+              <span class="outcome">✓ RESOLVED YES</span>
+            </div>
+            <dl>
+              <div>
+                <dt>Opening threshold</dt>
+                <dd>$70.46100514</dd>
+              </div>
+              <div>
+                <dt>Signed closing price</dt>
+                <dd>$70.55832216</dd>
+              </div>
+              <div>
+                <dt>Price source</dt>
+                <dd>Pyth Pro</dd>
+              </div>
+            </dl>
+            <a
+              class="receipt-link"
+              href="https://explorer.solana.com/tx/22c6K288WkXhgUKozyeR8seRZeo1tRQzwyBK2yJ3Qf3DX6KD1ELfU4LGWsmfmU1KT2HZM37PNa37v2e75JPWURxi?cluster=devnet"
+              target="_blank"
+              rel="noreferrer"
+              >Verify the transaction on Solana Explorer
+              <span aria-hidden="true">↗</span></a
+            >
+          </article>
+        </div>
+      </section>
+
+      <section class="shell section faq" id="faq" aria-labelledby="faq-title">
+        <div class="section-heading">
+          <p class="eyebrow"><span class="status-dot"></span> FAQ</p>
+          <h2 id="faq-title">Before you trade.</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Can I try Lockin without spending real funds?</summary>
+            <p>
+              Yes. Lockin runs on Solana devnet. Connect a devnet-compatible
+              wallet and use <strong>Get test funds</strong> in your portfolio
+              to request test SOL and mUSDC.
+            </p>
+          </details>
+          <details>
+            <summary>What happens if the price is tied?</summary>
+            <p>
+              YES requires the signed settlement price to be strictly above the
+              opening price. A tie or a lower price resolves NO.
+            </p>
+          </details>
+          <details>
+            <summary>Who can settle a round?</summary>
+            <p>
+              Anyone can submit the signed price proof that matches the locked
+              feed and expiry. The Lockin program checks that proof and sends
+              the outcome to Predict.
+            </p>
+          </details>
+          <details>
+            <summary>What happens if the proof is unavailable?</summary>
+            <p>
+              The round stays pending until someone submits the matching proof.
+              Payouts become available after settlement.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="shell closing" aria-labelledby="closing-title">
+        <div>
+          <h2 id="closing-title">Ready to call the next move?</h2>
+          <p>Open the app, get test funds, and try a round on Solana devnet.</p>
+        </div>
+        <a class="button button-primary" href="./app/"
+          >Launch Lockin <span aria-hidden="true">↗</span></a
+        >
+      </section>
+    </main>
+
+    <footer class="shell site-footer">
+      <a class="wordmark" href="./" aria-label="Lockin home"
+        ><span class="brand-symbol" aria-hidden="true"
+          ><i></i><i></i><i></i></span
+        >lockin<span class="period">.</span></a
+      >
+      <p>Solana devnet · Test funds only</p>
+      <div>
+        <a href="#how">How it works</a><a href="#proof">Settlement</a
+        ><a href="./app/">Open app ↗</a>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,33 @@
+:root {
+  color-scheme: dark;
+  --brand-background: #110f1b;
+  --brand-header: #15121e;
+  --brand-panel: #201b31;
+  --brand-panel-heading: #252039;
+  --brand-text: #faf8ff;
+  --brand-muted: #bdb7cb;
+  --brand-violet: #c3a7ff;
+  --brand-lime: #dcff8c;
+  --brand-lime-hover: #edffbf;
+  --brand-ink-on-lime: #222b19;
+  --brand-line: #ffffff21;
+  --brand-positive-surface: #34402d;
+  --brand-positive-line: #a0b76b65;
+  --brand-warning: #ffd1a3;
+  --brand-warning-surface: #402e2b;
+  --brand-warning-line: #91634f;
+  --brand-negative: #ffc0b7;
+  --brand-gradient: linear-gradient(
+    105deg,
+    #e1c7ff 5%,
+    #b7a1ff 47%,
+    #a8e3f9 100%
+  );
+  --brand-chart:
+    repeating-linear-gradient(0deg, #ffffff0d 0 1px, transparent 1px 30px),
+    repeating-linear-gradient(90deg, #ffffff0a 0 1px, transparent 1px 52px),
+    linear-gradient(140deg, #29203f 12%, #363056 64%, #2e3c51);
+  --brand-sans: Inter, "Segoe UI", system-ui, sans-serif;
+  --brand-mono:
+    "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
